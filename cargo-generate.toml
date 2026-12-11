@@ -1,0 +1,14 @@
+[template]
+cargo_generate_version = ">=0.20.0"
+
+[hooks]
+post = ["post-generate.rhai"]
+
+[placeholders.crate_kind]
+type = "string"
+prompt = "What type of crate are you creating?"
+choices = ["bin", "lib"]
+default = "bin"
+
+[conditional.'crate_kind == "lib"']
+ignore = ["src/main.rs"]
